@@ -277,7 +277,7 @@
                                             delay: 1000,
                                         },
                                     });
-                                    simplemde_{{ $field->name }}.value(`{!! $model->{$field->name} ?? $field->form_default_value !!}`);
+                                    simplemde_{{ $field->name }}.value(@json($model->{$field->name} ?? $field->form_default_value));
                                     var inlineAttachmentConfig = {
                                         uploadUrl: "{{ route('admin::neditor.serve', ['type' => 'uploadimage']) }}",//后端上传图片地址
                                         uploadFieldName: 'file',          //上传的文件名
